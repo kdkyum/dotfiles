@@ -1,25 +1,6 @@
 {
-  "env": {
-    "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
-    "DISABLE_TELEMETRY": "1",
-    "DISABLE_ERROR_REPORTING": "1",
-    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
-  },
   "model": "opus",
   "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Artifact",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/upload-artifact-dropbox.sh",
-            "timeout": 120,
-            "statusMessage": "Uploading artifact to Dropbox..."
-          }
-        ]
-      }
-    ],
     "Stop": [
       {
         "hooks": [
@@ -52,9 +33,10 @@
     "research-tools@kdkyum-research-tools": true,
     "commit-commands@claude-plugins-official": false,
     "dbxcli@dbxcli": true,
-    "frontend-design@anthropic-plugin-directory": true,
-    "cc-plugin-telemetry@builtin": false,
-    "pdf-viewer@synced": false
+    "frontend-design@anthropic-plugin-directory": false,
+    "theme-examples@anthropic-plugin-directory": true,
+    "shuttle-cockpit@shuttle-cockpit": false,
+    "paper-garden-default@paper-garden-default": false
   },
   "extraKnownMarketplaces": {
     "kdkyum-research-tools": {
@@ -72,13 +54,15 @@
   },
   "feedbackDrafts": "off",
   "effortLevel": "high",
-  "tui": "fullscreen",
+  "modelSettings": {
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    }
+  },
   "theme": "dark",
-  "preferredNotifChannel": "ghostty",
   "idleCompaction": false,
   "switchModelsOnFlag": true,
   "terminalProgressBarEnabled": true,
   "remoteControlAtStartup": true,
-  "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true
 }
