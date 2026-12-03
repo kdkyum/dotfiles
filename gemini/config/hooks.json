@@ -1,0 +1,11 @@
+{
+  "tmux-notify": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "bash ~/.gemini/config/hooks/tmux-notify.sh",
+        "timeout": 5
+      }
+    ]
+  }
+}

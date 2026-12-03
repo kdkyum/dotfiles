@@ -13,6 +13,14 @@ dotfiles/
 ├── claude/            → ~/.claude/
 │   ├── settings.json
 │   └── hooks/
+├── gemini/            → ~/.gemini/
+│   ├── antigravity-cli/
+│   │   └── settings.json
+│   ├── config/
+│   │   ├── hooks.json
+│   │   └── hooks/
+│   │       └── tmux-notify.sh
+│   └── install.sh
 └── local/bin/         → ~/.local/bin/
     ├── slurm-claude
     ├── slurm-top
@@ -47,6 +55,22 @@ at the top of the script. Needs Python >= 3.6.
 curl -fsSL https://raw.githubusercontent.com/kdkyum/dotfiles/master/local/bin/tat \
   -o ~/.local/bin/tat && chmod +x ~/.local/bin/tat
 ```
+
+```bash
+# gemini (Antigravity CLI Ghostty/tmux notifications)
+# From a cloned repo:
+./gemini/install.sh
+
+# Or directly on a remote server without cloning:
+mkdir -p ~/.gemini/config/hooks ~/.gemini/antigravity-cli && \
+curl -fsSL https://raw.githubusercontent.com/kdkyum/dotfiles/master/gemini/config/hooks.json \
+  -o ~/.gemini/config/hooks.json && \
+curl -fsSL https://raw.githubusercontent.com/kdkyum/dotfiles/master/gemini/config/hooks/tmux-notify.sh \
+  -o ~/.gemini/config/hooks/tmux-notify.sh && \
+chmod +x ~/.gemini/config/hooks/tmux-notify.sh
+```
+
+> For background tmux pane/window notifications over SSH to Ghostty, make sure `~/.tmux.conf` has `set -g allow-passthrough all` and Ghostty has `desktop-notifications = true`. To disable Antigravity's built-in generic notification and keep only the reply-content hook, toggle `Notifications` off in `/config`.
 
 ## dbxcli (Dropbox CLI)
 
