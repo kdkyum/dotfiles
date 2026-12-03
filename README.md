@@ -67,6 +67,8 @@ curl -fsSL https://raw.githubusercontent.com/kdkyum/dotfiles/master/gemini/confi
   -o ~/.gemini/config/hooks.json && \
 curl -fsSL https://raw.githubusercontent.com/kdkyum/dotfiles/master/gemini/config/hooks/tmux-notify.sh \
   -o ~/.gemini/config/hooks/tmux-notify.sh && \
+curl -fsSL https://raw.githubusercontent.com/kdkyum/dotfiles/master/gemini/antigravity-cli/settings.json \
+  -o ~/.gemini/antigravity-cli/settings.json && \
 chmod +x ~/.gemini/config/hooks/tmux-notify.sh
 ```
 
